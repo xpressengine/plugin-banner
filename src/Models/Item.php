@@ -102,7 +102,7 @@ class Item extends DynamicModel
      *
      * @return bool
      */
-    public function isVisible(Carbon $time = null)
+    public function isVisible(?Carbon $time = null)
     {
         if ($this->status !== 'show') {
             return false;
