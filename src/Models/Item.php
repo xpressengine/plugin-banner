@@ -102,7 +102,7 @@ class Item extends DynamicModel
      *
      * @return bool
      */
-    public function isVisible(Carbon $time = null)
+    public function isVisible(?Carbon $time = null)
     {
         if ($this->status !== 'show') {
             return false;
@@ -112,13 +112,16 @@ class Item extends DynamicModel
         }
 
         if ($time === null) {
-            $time = Carbon::now();
+            $startedAt = $this->started_at;
+            $endedAt = $this->ended_at;
 
-            if ($time->gte($this->started_at) && $time->lte($this->ended_at)) {
-                return true;
-            } else {
+            if ($startedAt === null || $endedAt === null) {
                 return false;
             }
+
+            $time = Carbon::now();
+
+            return $time->gte($startedAt) && $time->lte($endedAt);
         }
     }
 }
