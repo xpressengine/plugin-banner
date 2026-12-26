@@ -114,16 +114,14 @@ class ItemController extends Origin
             $inputs['use_timer'] = 0;
         }
 
-        $sd = $request->get('started_at_date');
-        $st = $request->get('started_at_time');
-        $ed = $request->get('ended_at_date');
-        $et = $request->get('ended_at_time');
+        foreach (['started_at', 'ended_at'] as $field) {
+            if (!$request->has($field . '_date')) {
+                continue;
+            }
 
-        if ($sd) {
-            $inputs['started_at'] = $sd . ' ' . ($st ?: '00:00') . ':00';
-        }
-        if ($ed) {
-            $inputs['ended_at'] = $ed . ' ' . ($et ?: '00:00') . ':00';
+            $date = $request->input($field . '_date');
+            $time = $request->input($field . '_time') ?: '00:00';
+            $inputs[$field] = $date ? $date . ' ' . $time . ':00' : null;
         }
 
         if (array_get($inputs, 'link_target') === null) {
