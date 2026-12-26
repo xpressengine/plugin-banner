@@ -7,7 +7,7 @@
     <div class="xe-modal-body">
         <input type="hidden" name="_token" value="{{ csrf_token() }}">
         {{ uio('formText', ['name'=>'title', 'value' => $group->title, 'label'=>'제목', 'description'=>'타 배너와 구분할 수 있는 제목을 지정하세요.']) }}
-        {{ uio('skinSelect', ['target' => 'widget/banner@widget', 'value' => $group->skin, 'name'=>'skin']) }}
+        {{ uio('formSelect', ['name'=>'skin', 'label'=>'스킨', 'options'=>$skins, 'value'=>$group->skin]) }}
     </div>
     <div class="xe-modal-footer">
         <button type="button" class="xe-btn xe-btn-secondary" data-dismiss="xe-modal">{{ xe_trans('xe::cancel') }}</button>

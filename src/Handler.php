@@ -207,7 +207,7 @@ class Handler
         }
 
         foreach ($attrs as $key => $value) {
-            if ($value == null) {
+            if ($value === null && $key !== 'started_at' && $key !== 'ended_at') {
                 $value = '';
             }
             $item->{$key} = $value;
