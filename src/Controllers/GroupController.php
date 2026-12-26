@@ -74,7 +74,18 @@ class GroupController extends Origin
      */
     public function create()
     {
-        return api_Render($this->plugin->view('views.settings.group.create'));
+        return api_Render($this->plugin->view('views.settings.group.create'), ['skins' => $this->skinOptions()]);
+    }
+
+    private function skinOptions(): array
+    {
+        $options = [];
+        foreach (\XeSkin::getClassList('widget/banner@widget') as $skin) {
+            $plugin = $skin::getComponentInfo('plugin');
+            $options[$skin::getId()] = $plugin->getTitle() . '/' . $skin::getTitle();
+        }
+
+        return $options;
     }
 
     /**
@@ -145,7 +156,10 @@ class GroupController extends Origin
     {
         $group = Group::find($group_id);
 
-        return api_Render($this->plugin->view('views.settings.group.update'), compact('group'));
+        return api_Render($this->plugin->view('views.settings.group.update'), [
+            'group' => $group,
+            'skins' => $this->skinOptions(),
+        ]);
     }
 
     /**

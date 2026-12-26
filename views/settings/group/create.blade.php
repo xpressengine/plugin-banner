@@ -6,7 +6,7 @@
 <div class="xe-modal-body">
         <input type="hidden" name="_token" value="{{ csrf_token() }}">
         {{ uio('formText', ['name'=>'title', 'label'=>'제목', 'description'=>'타 배너와 구분할 수 있는 제목을 지정하세요.']) }}
-        {{ uio('skinSelect', ['target' => 'widget/banner@widget', 'name'=>'skin']) }}
+        {{ uio('formSelect', ['name'=>'skin', 'label'=>'스킨', 'options'=>$skins]) }}
 
 </div>
 <div class="xe-modal-footer">
